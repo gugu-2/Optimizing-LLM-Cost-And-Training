@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # Cerberus Rust Gateway (Edge Node)
+  gateway:
+    build:
+      context: ./gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - ML_SIDECAR_URL=http://sidecar:8001
+      - RUST_LOG=info
+    depends_on:
+      - sidecar
+
+  # Cerberus Python ML Sidecar
+  sidecar:
+    build:
+      context: .
+    ports:
+      - "8001:8001"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - QDRANT_URL=http://qdrant:6333
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - redis
+      - qdrant
+
+  # Redis Hybrid Cache Engine
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # Qdrant Vector DB for Semantic Routing & Knowledge Graph
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # PostgreSQL for persistent metadata & analytics
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cerberus
+      POSTGRES_PASSWORD: cerberus_password
+      POSTGRES_DB: cerberus_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  redis_data:
+  qdrant_data:
+  postgres_data:

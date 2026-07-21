@@ -1,0 +1,38 @@
+# Default values for cerberus.
+replicaCount: 3
+
+gateway:
+  image:
+    repository: your-registry/cerberus-gateway
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+sidecar:
+  image:
+    repository: your-registry/cerberus-sidecar
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  resources:
+    limits:
+      cpu: 2000m
+      memory: 2Gi
+      nvidia.com/gpu: 1 # For local embedding/routing models
+    requests:
+      cpu: 500m
+      memory: 512Mi
+
+service:
+  type: LoadBalancer
+  port: 80
+
+redis:
+  enabled: true
+qdrant:
+  enabled: true

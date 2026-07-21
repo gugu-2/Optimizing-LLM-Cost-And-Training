@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerberus | AI Gateway</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-shield-dog glow-text"></i>
+                <span>Cerberus</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><i class="fa-solid fa-chart-line"></i> Overview</li>
+                <li><i class="fa-solid fa-server"></i> Routing</li>
+                <li><i class="fa-solid fa-bolt"></i> Caching</li>
+                <li><i class="fa-solid fa-shield-halved"></i> Security</li>
+                <li><i class="fa-solid fa-gear"></i> Settings</li>
+            </ul>
+            
+            <div class="system-status">
+                <div class="status-indicator">
+                    <span class="dot pulsing"></span>
+                    <span id="status-text">System Online</span>
+                </div>
+                <div class="version">v0.1.0-beta</div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1 class="page-title">Gateway Analytics</h1>
+                    <p class="subtitle">Real-time metrics and routing intelligence.</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary"><i class="fa-solid fa-key"></i> API Keys</button>
+                </div>
+            </header>
+
+            <!-- Metrics Grid -->
+            <section class="metrics-grid">
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon cache-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Cache Hits</span>
+                        <h2 class="metric-value"><span id="val-cache-hits" class="counter">0</span></h2>
+                        <div class="metric-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> <span id="val-hit-rate">0</span>% Hit Rate</div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon requests-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Total Requests</span>
+                        <h2 class="metric-value"><span id="val-total-req" class="counter">0</span></h2>
+                        <div class="metric-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +12% this hour</div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon savings-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">API Savings</span>
+                        <h2 class="metric-value">$<span id="val-savings" class="counter">0.00</span></h2>
+                        <div class="metric-trend neutral"><i class="fa-solid fa-minus"></i> Since boot</div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon latency-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Avg Latency</span>
+                        <h2 class="metric-value"><span id="val-latency" class="counter">0</span>ms</h2>
+                        <div class="metric-trend positive"><i class="fa-solid fa-arrow-trend-down"></i> -4ms (p99)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts / Live Feed -->
+            <section class="dashboard-split">
+                <!-- Source Breakdown -->
+                <div class="chart-container glass-panel">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Traffic Sources</h3>
+                    <div class="source-bars" id="source-bars">
+                        <!-- Bars dynamically injected by JS -->
+                    </div>
+                </div>
+
+                <!-- System Health -->
+                <div class="health-container glass-panel">
+                    <h3><i class="fa-solid fa-heart-pulse"></i> Subsystem Health</h3>
+                    <ul class="health-list" id="health-list">
+                        <li>
+                            <span class="health-name">Exact Cache (Redis)</span>
+                            <span class="health-status checking">Checking...</span>
+                        </li>
+                        <li>
+                            <span class="health-name">Semantic Cache (TurboVec)</span>
+                            <span class="health-status checking">Checking...</span>
+                        </li>
+                        <li>
+                            <span class="health-name">Embedding Service (Gemini)</span>
+                            <span class="health-status checking">Checking...</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="live-traffic glass-panel">
+                <div class="traffic-header">
+                    <h3><i class="fa-solid fa-satellite-dish"></i> Live Intercepts</h3>
+                    <div class="pulse-ring"></div>
+                </div>
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <span class="btn-close"></span>
+                        <span class="btn-min"></span>
+                        <span class="btn-max"></span>
+                        <span class="terminal-title">cerberus@gateway ~ tail -f /var/log/traffic</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-output">
+                        <div class="log-line system">Cerberus initialized. Listening on 0.0.0.0:8000...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

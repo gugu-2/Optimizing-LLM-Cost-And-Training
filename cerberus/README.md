@@ -84,8 +84,10 @@ print(response.choices[0].message.content)
 
 ## 📚 Documentation
 
-Dive deep into the Cerberus architecture and feature set:
+Explore the complete documentation in the [`docs/`](docs/README.md) hub:
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) - The 4-layer caching pipeline, custom vector store, and dynamic routing.
-- [FEATURES.md](FEATURES.md) - Deep dive into all 12 enterprise features (MoA, Speculation, Honeypot).
-- [API_REFERENCE.md](API_REFERENCE.md) - Complete API documentation.
+- [Architecture & 14-Stage Pipeline](docs/technical/ARCHITECTURE.md) - The zero-trust pipeline, SIMD vector caching, and failover design.
+- [Enterprise Features](docs/technical/FEATURES.md) - Deep dive into all 12 enterprise features (MoA, Speculation, Honeypot).
+- [API Reference](docs/technical/API_REFERENCE.md) - Complete API documentation.
+- [Full Documentation Index](docs/README.md) - Technical, Business GTM, and Product design docs.
+

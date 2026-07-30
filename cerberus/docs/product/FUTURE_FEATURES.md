@@ -9,6 +9,7 @@
 > - **Technical Feasibility** — Can we build it without enormous complexity?
 
 ---
+---
 
 ## Feature 1: Request Coalescing (In-Flight Deduplication)
 

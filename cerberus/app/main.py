@@ -48,6 +48,7 @@ from app.cache.federated import federated_cache
 from app.cache.conversation_graph import conversation_graph_cache
 from app.flywheel.llm_judge import llm_judge
 from app.agents.benchmark_agent import benchmark_agent
+from app.jepa.predictor import jepa_predictor
 from app.flywheel.logger import ws_manager
 from app.flywheel.logger import ws_manager
 from app.core.byom_registry import byom_registry
@@ -483,6 +484,9 @@ async def chat_completions(
     
     # Record the spend
     asyncio.create_task(budget_oracle.record_spend(tenant.tenant_id, budget_decision.estimated_cost))
+
+    # Trigger JEPA latent intent pre-warming in background
+    asyncio.create_task(jepa_predictor.prewarm_latent_cache(tenant.tenant_id, prompt))
 
     return _openai_response(request_id, final_response_text, "llm", 0.0)
 
@@ -1009,3 +1013,25 @@ async def get_canary():
             "status": "Active" if loss_rate < 0.15 else "Auto-Rollback Triggered"
         })
     return {"status": "success", "data": data}
+
+class JEPAPredictRequest(BaseModel):
+    prompt: str
+
+@app.post("/v1/jepa/predict")
+async def jepa_predict(req: JEPAPredictRequest):
+    latent_vector = jepa_predictor.encode_latent(req.prompt)
+    target_vector = jepa_predictor.predict_latent_target(latent_vector)
+    followups = jepa_predictor.predict_followup_prompts(req.prompt)
+    return {
+        "status": "success",
+        "prompt": req.prompt,
+        "latent_dim": len(latent_vector),
+        "latent_context_sample": latent_vector[:5],
+        "latent_target_sample": target_vector[:5],
+        "predicted_followups": followups
+    }
+
+@app.get("/v1/jepa/stats")
+async def jepa_stats():
+    return {"status": "success", "data": jepa_predictor.get_stats()}
+

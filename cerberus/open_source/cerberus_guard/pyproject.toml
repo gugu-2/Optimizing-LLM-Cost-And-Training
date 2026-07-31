@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cerberus-guard"
+version = "1.0.0"
+description = "Zero-dependency AI Security Shield: PII Redaction, Prompt Injection Defense & Honeypots."
+readme = "README.md"
+authors = [{ name = "Cerberus Open Source Team", email = "oss@cerberus.ai" }]
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0"]

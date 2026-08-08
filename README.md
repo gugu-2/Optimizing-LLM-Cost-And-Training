@@ -7,6 +7,7 @@ By sitting between your application and the LLMs (OpenAI, Gemini, local vLLM, et
 ## 🚀 Quick Start (CLI)
 
 Cerberus is designed to be developer-friendly. You can install it as a command-line tool.
+---
 
 ### 1. Installation
 

@@ -1,4 +1,4 @@
-# 🔱 Cerberus AI Gateway
+# 🔱Cerberus AI Gateway
 
 Cerberus is a high-performance, open-source AI Gateway and Optimizer designed to be the ultimate edge proxy for startups scaling LLM applications. 
 
